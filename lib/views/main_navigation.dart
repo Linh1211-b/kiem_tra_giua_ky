@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../main.dart';
+import '../providers/auth_provider.dart';
 import 'home_screen.dart';
 import 'favorite_screen.dart';
 import 'about_screen.dart';
@@ -24,8 +26,9 @@ class _MainNavigationState extends State<MainNavigation> {
 
   @override
   Widget build(BuildContext context) {
+    final authProvider = context.watch<AuthProvider>();
+    
     return Scaffold(
-      // AppBar duy nhất của ứng dụng nằm ở đây
       appBar: AppBar(
         title: Text(_currentTitle, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
         centerTitle: true,
@@ -35,19 +38,18 @@ class _MainNavigationState extends State<MainNavigation> {
       ),
       body: Row(
         children: [
-          // PHẦN 1: SIDEBAR MENU CỐ ĐỊNH BÊN TRÁI
           Container(
             width: 260,
             color: Colors.white,
             child: Column(
               children: [
-                const UserAccountsDrawerHeader(
-                  decoration: BoxDecoration(color: Color(0xFF4A90E2)),
-                  currentAccountPicture: CircleAvatar(
+                UserAccountsDrawerHeader(
+                  decoration: const BoxDecoration(color: Color(0xFF4A90E2)),
+                  currentAccountPicture: const CircleAvatar(
                     backgroundImage: NetworkImage('https://bit.ly/earth-cute-png'),
                   ),
-                  accountName: Text('Nguyễn Thùy Linh', style: TextStyle(fontWeight: FontWeight.bold)),
-                  accountEmail: Text('20223398 - K13.07'),
+                  accountName: Text(authProvider.username ?? 'Nguyễn Thùy Linh', style: const TextStyle(fontWeight: FontWeight.bold)),
+                  accountEmail: const Text('20223398 - K13.07'),
                 ),
                 ListTile(
                   leading: const Icon(Icons.article_outlined, color: Colors.blue),
@@ -70,6 +72,7 @@ class _MainNavigationState extends State<MainNavigation> {
                   leading: const Icon(Icons.logout),
                   title: const Text('Đăng xuất'),
                   onTap: () {
+                    context.read<AuthProvider>().logout();
                     Navigator.of(context).pushAndRemoveUntil(
                       MaterialPageRoute(builder: (context) => const WelcomeScreen()),
                           (route) => false,
@@ -80,7 +83,6 @@ class _MainNavigationState extends State<MainNavigation> {
             ),
           ),
           const VerticalDivider(width: 1),
-          // PHẦN 2: NỘI DUNG HIỂN THỊ BÊN PHẢI
           Expanded(child: _currentBody),
         ],
       ),
