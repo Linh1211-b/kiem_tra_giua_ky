@@ -1,0 +1,32 @@
+name: kiemtragiuaky
+description: "Đề thi thực hành giữa kỳ - News App - Nguyễn Thùy Linh"
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.1.0 <4.0.0' # Đảm bảo tương thích với các bản Flutter mới
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+
+  # Thư viện gọi API từ server
+  http: ^1.2.0
+
+  # Thư viện quản lý trạng thái (Bắt buộc theo đề bài)
+  provider: ^6.1.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0 # Cập nhật bản lints mới để code sạch hơn
+
+flutter:
+  uses-material-design: true
+
+  # Nếu bạn có sử dụng hình ảnh local thì mở comment phần này
+  # assets:
+  #   - assets/images/

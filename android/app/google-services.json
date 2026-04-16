@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "3872085291",
+    "project_id": "kiemtragiuaky-c6fff",
+    "storage_bucket": "kiemtragiuaky-c6fff.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:3872085291:android:3846ad247b477a9698616e",
+        "android_client_info": {
+          "package_name": "com.android.application"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyClCAnP7NCXalCVsSQb0Z18MH8e-wM4zdg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
